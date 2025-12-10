@@ -1,0 +1,333 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #0A1430;
+    color: #fff;
+    font-family: "Inter", sans-serif;
+}
+
+h1, h2 {
+    margin: 0;
+}
+
+select {
+    background-color: #0A1430;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+select option {
+    background-color: #0D1B4C;
+    color: white;
+}
+
+select option:hover,
+select option:checked {
+    background-color: #0F5FFF;
+    color: #fff;
+}
+
+.top-header {
+    padding: 40px 0 10px 0;
+    text-align: center;
+}
+
+.add-btn {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    padding: 12px 24px;
+    background: #0D1B4C;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    color: #fff;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.add-btn:hover {
+    background: #14307a;
+}
+
+.content {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.table-wrapper {
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.export-panel {
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.export-panel button {
+    padding: 12px 22px;
+    background: #0D1B4C;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.export-panel button:hover {
+    background: #14307a;
+}
+
+.analytics {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    background: #0D1B4C;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    text-align: center;
+}
+
+.sub-filters {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+}
+
+.sub-filters select {
+    padding: 10px 14px;
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+}
+
+.charts-title {
+    margin-top: 60px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.charts {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.chart-box {
+    background: #0D1B4C;
+    padding: 20px;
+    border-radius: 18px;
+    width: 320px;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+canvas {
+    width: 280px !important;
+    height: 280px !important;
+}
+
+.analytics-title {
+    margin-top: 35px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+.delete-btn, .edit-btn {
+    background: #0D1B4C;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 0 3px;
+    transition: .2s;
+    font-size: 16px;
+}
+
+.delete-btn:hover {
+    background: #d32f2f;
+}
+
+.edit-btn:hover {
+    background: #0F5FFF;
+}
+
+/* Модальне вікно для редагування */
+.edit-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.edit-modal-content {
+    background: #0D1B4C;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.edit-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.edit-modal-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.edit-close-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 32px;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .2s;
+}
+
+.edit-close-btn:hover {
+    color: #d32f2f;
+}
+
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.edit-form .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-form label {
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.edit-form select,
+.edit-form input[type="number"],
+.edit-form input[type="date"] {
+    padding: 10px;
+    background: #0A1430;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+}
+
+.edit-form select:focus,
+.edit-form input:focus {
+    outline: none;
+    border-color: #0F5FFF;
+}
+
+.edit-form .type-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+.edit-form .type-label {
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.edit-form .radio-option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.edit-form input[type="radio"] {
+    cursor: pointer;
+}
+
+.edit-form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.edit-cancel-btn,
+.edit-save-btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: .2s;
+}
+
+.edit-cancel-btn {
+    background: transparent;
+    color: #fff;
+}
+
+.edit-cancel-btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.edit-save-btn {
+    background: #0F5FFF;
+    color: #fff;
+    border-color: #0F5FFF;
+}
+
+.edit-save-btn:hover {
+    background: #0d4dd8;
+}

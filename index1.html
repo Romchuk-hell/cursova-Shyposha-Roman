@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOJI FINANCE — Додати транзакцію</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body class="add-page">
+
+<div class="container">
+
+    <!-- Ліва панель -->
+    <section class="info-panel">
+        <h1 class="logo-title">TOJI FINANCE</h1>
+
+        <p class="info-text">
+            TOJI FINANCE — сервіс фінансової аналітики, який допомагає 
+            контролювати витрати та доходи, аналізувати бюджет і 
+            знаходити слабкі місця у фінансах.
+        </p>
+
+        <a href="index2.html" class="go-dashboard-btn"><center>ПЕРЕЙТИ ДО АНАЛІТИКИ →</center></a>
+    </section>
+
+    <!-- Права частина → Форма -->
+    <section class="form-panel">
+
+        <form id="transaction-form" class="transaction-form">
+
+            <!-- Тип -->
+            <div class="form-row type-row">
+                <span class="type-label">ТИП:</span>
+
+                <label class="radio-option">
+                    <input type="radio" name="type" value="expense" checked>
+                    Витрати
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="type" value="income">
+                    Дохід
+                </label>
+            </div>
+
+            <!-- Категорія -->
+            <div class="form-row">
+                <label for="category">КАТЕГОРІЯ:</label>
+                <select id="category" required>
+                    <option value="" disabled selected>Оберіть категорію</option>
+
+                    <!-- Витрати -->
+                    <option value="Транспорт">Транспорт</option>
+                    <option value="Комуналка">Комуналка</option>
+                    <option value="Їжа">Їжа</option>
+                    <option value="Розваги">Розваги</option>
+                    <option value="Покупки">Покупки</option>
+                    <option value="Інше">Інше</option>
+
+                    <!-- Доходи -->
+                    <option value="Зарплата">Зарплата</option>
+                </select>
+            </div>
+
+            <!-- Підкатегорія -->
+            <div class="form-row">
+                <label for="subcategory">ПІДКАТЕГОРІЯ:</label>
+                <select id="subcategory" required>
+                    <option value="" disabled selected>Оберіть категорію</option>
+                </select>
+            </div>
+
+            <!-- Сума -->
+            <div class="form-row">
+                <label for="amount">СУМА:</label>
+                <input type="number" id="amount" placeholder="0000.00 грн" required>
+            </div>
+
+            <!-- Дата -->
+            <div class="form-row">
+                <label for="date">ДАТА:</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <button id="submit-btn" class="submit-btn" type="submit">ДОДАТИ ＋</button>
+
+        </form>
+
+    </section>
+
+</div>
+
+<script src="dist/add.js" type="module"></script>
+</body>
+</html>

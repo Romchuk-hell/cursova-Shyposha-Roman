@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOJI FINANCE — Аналітика</title>
+    <link rel="stylesheet" href="style2.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Підключення Chart.js -->
+</head>
+
+<body>
+
+<header class="top-header">
+    <h1>TOJI FINANCE</h1>
+    <a href="index1.html" class="add-btn">← ДОДАТИ НОВУ ТРАНЗАКЦІЮ</a>
+</header>
+
+<main class="content">
+    <!-- Таблиця транзакцій -->
+    <section class="table-wrapper">
+        <table id="transaction-table">
+            <thead>
+                <tr>
+                    <th>Категорія</th>
+                    <th>Опис</th>
+                    <th>Сума</th>
+                    <th>Тип</th>
+                    <th>Дія</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <!-- Експорт / Імпорт -->
+    <section class="export-panel">
+        <button id="export-btn">Експорт</button>
+        <button id="import-btn">Імпорт</button>
+    </section>
+
+    <h2 class="analytics-title">Аналітика</h2>
+
+    <!-- Аналітика -->
+    <section class="analytics">
+        <div class="stat-box">
+            <span>Сумарні витрати:</span>
+            <strong id="total-expense">0 грн</strong>
+        </div>
+        <div class="stat-box">
+            <span>Сумарні доходи:</span>
+            <strong id="total-income">0 грн</strong>
+        </div>
+        <div class="stat-box">
+            <span>Баланс:</span>
+            <strong id="balance">0 грн</strong>
+        </div>
+        <div class="stat-box">
+            <span>Середні витрати:</span>
+            <strong id="avg-expense">0 грн</strong>
+        </div>
+        <div class="stat-box">
+            <span>Топ категорія витрат:</span>
+            <strong id="top-category">—</strong>
+        </div>
+    </section>
+
+    <!-- Фільтри / сортування -->
+    <section class="sub-filters">
+        <label>Фільтр за типом:</label>
+        <select id="analytics-type">
+            <option>Усі</option>
+            <option>Витрата</option>
+            <option>Дохід</option>
+        </select>
+
+        <label>Сортування за:</label>
+        <select id="analytics-sort">
+            <option>Без сортування</option>
+            <option>Сума ↑</option>
+            <option>Сума ↓</option>
+        </select>
+    </section>
+
+    <!-- Аналіз таблиця -->
+    <section class="table-wrapper">
+        <table id="analytics-table">
+            <thead>
+                <tr>
+                    <th>Категорія</th>
+                    <th>Опис</th>
+                    <th>Сума</th>
+                    <th>Тип</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <!-- Графіки -->
+    <h2 class="charts-title">Графіки аналітики</h2>
+
+    <section class="charts">
+        <div class="chart-box">
+          <h3>Витрати за категоріями (Кругова)</h3>
+          <canvas id="chart-donut"></canvas>
+        </div>
+      
+        <div class="chart-box">
+          <h3>Порівняння доходів і витрат (Стовпчики)</h3>
+          <canvas id="chart-bar"></canvas>
+        </div>
+      
+        <div class="chart-box">
+          <h3>Баланс по днях (Зламана лінія)</h3>
+          <canvas id="chart-line"></canvas>
+        </div>
+      </section>
+      
+</main>
+
+<!-- Модальне вікно для редагування -->
+<div id="edit-modal" class="edit-modal" style="display: none;">
+  <div class="edit-modal-content">
+    <div class="edit-modal-header">
+      <h2>Редагувати транзакцію</h2>
+      <button id="edit-close-btn" class="edit-close-btn">×</button>
+    </div>
+    <form id="edit-form" class="edit-form">
+      <!-- Тип -->
+      <div class="form-row type-row">
+        <span class="type-label">ТИП:</span>
+        <label class="radio-option">
+          <input type="radio" name="edit-type" value="expense" checked>
+          Витрати
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="edit-type" value="income">
+          Дохід
+        </label>
+      </div>
+
+      <!-- Категорія -->
+      <div class="form-row">
+        <label for="edit-category">КАТЕГОРІЯ:</label>
+        <select id="edit-category" required>
+          <option value="" disabled selected>Оберіть категорію</option>
+          <option value="Транспорт">Транспорт</option>
+          <option value="Комуналка">Комуналка</option>
+          <option value="Їжа">Їжа</option>
+          <option value="Розваги">Розваги</option>
+          <option value="Покупки">Покупки</option>
+          <option value="Інше">Інше</option>
+          <option value="Зарплата">Зарплата</option>
+        </select>
+      </div>
+
+      <!-- Підкатегорія -->
+      <div class="form-row">
+        <label for="edit-subcategory">ПІДКАТЕГОРІЯ:</label>
+        <select id="edit-subcategory" required>
+          <option value="" disabled selected>Оберіть підкатегорію</option>
+        </select>
+      </div>
+
+      <!-- Сума -->
+      <div class="form-row">
+        <label for="edit-amount">СУМА:</label>
+        <input type="number" id="edit-amount" placeholder="0000.00 грн" required>
+      </div>
+
+      <!-- Дата -->
+      <div class="form-row">
+        <label for="edit-date">ДАТА:</label>
+        <input type="date" id="edit-date" required>
+      </div>
+
+      <div class="edit-form-actions">
+        <button type="button" id="edit-cancel-btn" class="edit-cancel-btn">Скасувати</button>
+        <button type="submit" class="edit-save-btn">Зберегти</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="dist/dashboard.js" type="module"></script>
+</body>
+</html>
